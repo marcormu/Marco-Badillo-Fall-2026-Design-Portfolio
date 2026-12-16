@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio | Marco Badillo</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="logo" href="index.html">MB.</a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="project-1.html">01</a><a href="project-2.html">02</a><a href="project-3.html">03</a><a href="index.html#about">About</a></nav></header>
+<main>
+<section class="hero">
+  <div class="hero-intro"><div class="eyebrow">CCNY · Fall 2026</div><h1>Marco Badillo</h1><p>A semester portfolio featuring selected work from class. Browse the projects below or explore the slideshow to jump into the work.</p><a class="pill" href="#work">View projects ↓</a></div>
+  <div class="slideshow" aria-label="Featured project slideshow">
+    <div class="slide-controls"><button id="prevSlide" aria-label="Previous slide">←</button><button id="toggleSlides" aria-label="Pause slideshow">❚❚</button><button id="nextSlide" aria-label="Next slide">→</button></div>
+    <div class="slide active"><a href="project-1.html"><img src="images/project-1-color.webp" alt="What Are You Made Of? colored version"><div class="slide-caption"><strong>What Are You Made Of?</strong><span>Pioneer Plaque · Colored version</span></div></a></div>
+    <div class="slide"><a href="project-1.html#v2"><img src="images/project-1-v2.webp" alt="What Are You Made Of? version 2 with bird perspective"><div class="slide-caption"><strong>What Are You Made Of?</strong><span>Version 2 · Birds' perspective</span></div></a></div>
+    <div class="slide"><a href="project-2.html"><img src="images/project-2-twix.webp" alt="Twix storyboard panels"><div class="slide-caption"><strong>Twix Advertisement</strong><span>Storyboard · Final video on project page</span></div></a></div>
+    <div class="slide"><a href="project-3.html"><img src="images/chair-final-angle.webp" alt="Finished flat-pack gaming chair"><div class="slide-caption"><strong>Flat-Pack Gaming Chair</strong><span>Wood and acrylic prototype</span></div></a></div>
+    <div class="slide-dots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div>
+  </div>
+</section>
+<section class="work" id="work"><div class="sectionhead"><h2>Selected work</h2><span class="eyebrow">01 — 03</span></div>
+<div class="grid">
+  <a class="project" href="project-1.html"><div class="thumb"><img src="images/project-1-color.webp" alt="What Are You Made Of? artwork"></div><div class="meta">What Are You Made Of?<span>↗</span></div><div class="sub">Pioneer Plaque · Fall 2026</div></a>
+  <a class="project" href="project-2.html"><div class="thumb"><img src="images/project-2-twix.webp" alt="Twix project storyboard"></div><div class="meta">Twix Advertisement<span>↗</span></div><div class="sub">Video advertisement · Fall 2026</div></a>
+  <a class="project" href="project-3.html"><div class="thumb"><img src="images/chair-final-angle.webp" alt="Finished gaming chair"></div><div class="meta">Flat-Pack Gaming Chair<span>↗</span></div><div class="sub">Product design · Fall 2026</div></a>
+</div></section>
+</main>
+<footer id="about"><div class="eyebrow">Semester portfolio</div><h2>Marco Badillo.</h2><p>A collection of creative work and design explorations developed throughout the semester.</p><div class="footline"><span>CCNY · Fall 2026</span><span>Selected work</span></div></footer>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dots = Array.from(document.querySelectorAll('.slide-dots button'));
+  let current = 0;
+  let playing = true;
+  let timer;
+  function show(i){
+    current=(i+slides.length)%slides.length;
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===current));
+    dots.forEach((d,idx)=>d.classList.toggle('active', idx===current));
+  }
+  function next(){ show(current+1); }
+  function start(){ stop(); timer=setInterval(()=>{ if(playing) next(); }, 4500); }
+  function stop(){ if(timer) clearInterval(timer); }
+  document.getElementById('prevSlide').addEventListener('click',()=>{show(current-1);start();});
+  document.getElementById('nextSlide').addEventListener('click',()=>{show(current+1);start();});
+  document.getElementById('toggleSlides').addEventListener('click',function(){
+    playing=!playing;
+    this.textContent = playing ? '❚❚' : '▶';
+  });
+  dots.forEach((dot,idx)=>dot.addEventListener('click',()=>{show(idx);start();}));
+  show(0); start();
+})();
+</script>
+
+</body></html>
